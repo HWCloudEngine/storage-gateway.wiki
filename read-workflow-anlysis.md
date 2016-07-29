@@ -15,7 +15,12 @@ key：offset value： data and len
   
 # basic workflow  
 ## write  
- ![io write](https://cloud.githubusercontent.com/assets/16913472/17244339/dd63c92c-55b3-11e6-9ab5-920ab865524f.png)  
+ ![io write](https://cloud.githubusercontent.com/assets/16913472/17244540/fd09b844-55b4-11e6-9de7-df42b2404724.png)  
+
+issue:  
+   immutable and mutable jcache, to reduce competition  
+   update bcache should consider all possible io case (overlap write etc)  
+   data structure should design accurately to cut memory cost
 ## read  
  ![io_read](https://cloud.githubusercontent.com/assets/16913472/17244366/0528ee38-55b4-11e6-88f6-1d0bacf6b0a1.png)  
 ## replay  
