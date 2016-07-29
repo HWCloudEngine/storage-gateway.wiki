@@ -28,7 +28,7 @@ issue:
 ## replay  
  ![io_replay](https://cloud.githubusercontent.com/assets/16913472/17244382/17c741c0-55b4-11e6-9535-bccdffd20d65.png)  
 issue:  
- after replay logentry, how to control memory free
+ after replay log entry, how to control memory free
 
 
 
