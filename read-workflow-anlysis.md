@@ -44,6 +44,8 @@ issue:
 ## cache manage  
   when bcache memory is over threshold, we should free memory(only free data, meta data in bcache not free)  
   ![cache manage](https://cloud.githubusercontent.com/assets/16913472/17424125/7622fff4-5af3-11e6-8d80-5b91559330a2.png)
+  issue:
+     in fact, the cache manage is not needed,  when add journal writer add bentry to bcahce, if bcache memory over threshod, then make bentry point to jentry
 
 
 
