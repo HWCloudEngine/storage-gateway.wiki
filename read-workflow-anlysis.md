@@ -22,8 +22,7 @@ key：offset value： data and len
   
 # basic workflow  
 ## write  
- ![io write](https://cloud.githubusercontent.com/assets/16913472/17244540/fd09b844-55b4-11e6-9de7-df42b2404724.png)  
-
+ ![io write 1](https://cloud.githubusercontent.com/assets/16913472/17422929/3e048aac-5ae9-11e6-9e2b-fd22beb902de.png)  
 issue:  
    whether use immutable and mutable jcache to reduce competition  
    update bcache should consider all possible io case (overlap write etc)  
