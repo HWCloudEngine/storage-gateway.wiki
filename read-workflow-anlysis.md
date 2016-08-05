@@ -39,7 +39,11 @@ issue:
 issue:  
  after replay log entry, how to control memory free
 
-[wei] should add initialize procedure: load cache from dr server;
+[wei] should add initialize procedure: load cache from dr server;  
+
+## cache manage  
+  when bcache memory is over threshold, we should free memory(only free data, meta data in bcache not free)  
+  ![cache manage](https://cloud.githubusercontent.com/assets/16913472/17424125/7622fff4-5af3-11e6-8d80-5b91559330a2.png)
 
 
 
