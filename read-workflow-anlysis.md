@@ -10,9 +10,8 @@ in memory cache
          
 * jcache  
  in memory queue  
- the data in LogEntry share with data in JCacheEntry  
- ![jcache](https://cloud.githubusercontent.com/assets/16913472/17243804/28185512-55b1-11e6-89a2-bcf89aa11a72.png)  
-
+ the data in LogEntry share with data in Jentry
+ ![jcache_1](https://cloud.githubusercontent.com/assets/16913472/17423789/4f35b93e-5af0-11e6-95cc-90c3b514f9a0.png)
 [wei] same here. jcache has a queue?
 
 * jlog  
