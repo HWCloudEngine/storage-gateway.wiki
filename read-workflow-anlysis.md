@@ -37,7 +37,7 @@ issue:
 [wei] BTW, we still need consider the case that cache bloating issue.  When replayer replays snapshot journal, it includes local write and remote write.  If this is the case, how to find data in journal files? 
 
 ## replay  
- ![io_replay](https://cloud.githubusercontent.com/assets/16913472/17244382/17c741c0-55b4-11e6-9535-bccdffd20d65.png)  
+ ![io_replay_1](https://cloud.githubusercontent.com/assets/16913472/17423091/936a765e-5aea-11e6-9446-e7db7f01f25e.png) 
 issue:  
  after replay log entry, how to control memory free
 
