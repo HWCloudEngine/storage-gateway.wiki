@@ -2,8 +2,7 @@
 # relevant component
 * bcache  
 in memory cache  
-key：offset value： data and len  
-    ![bcache](https://cloud.githubusercontent.com/assets/16913472/17243502/c6cc8874-55af-11e6-8139-fedb209dcf06.png)
+    ![bcache_2](https://cloud.githubusercontent.com/assets/16913472/17423707/7b2b0414-5aef-11e6-9391-98fad31431f3.png)
 
 [wei] relationship between bcache and map should be has a instead of is a?  bcache has a map, with key,value as...
 
