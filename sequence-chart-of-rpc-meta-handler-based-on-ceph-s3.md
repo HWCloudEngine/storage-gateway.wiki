@@ -1,12 +1,12 @@
-### get volume journals  
-![get volume journals](https://cloud.githubusercontent.com/assets/16913478/17475950/11d6ce8c-5d90-11e6-9c6a-9f1771113c5f.png)
+### get writable volume journals  
+![get volume journals](https://cloud.githubusercontent.com/assets/16913478/17876151/7910ffc0-690a-11e6-9d67-5ae6dabb6033.png)
 ### seal volume journals  
-![seal journals](https://cloud.githubusercontent.com/assets/16913478/17475952/11d90490-5d90-11e6-9c8e-b5b460bc96b9.png)
+![seal journals](https://cloud.githubusercontent.com/assets/16913478/17876150/790e174c-690a-11e6-8a0c-4fae427a8b14.png)
 ### get volume journal marker  
-![get marker](https://cloud.githubusercontent.com/assets/16913478/17365413/a983a3da-59b8-11e6-9d4f-5595ba57fd91.png)
+![get marker](https://cloud.githubusercontent.com/assets/16913478/17854909/30e658ec-68a8-11e6-849d-c464bdacb486.png)
 ### update volume journal marker  
-![update marker](https://cloud.githubusercontent.com/assets/16913478/17365415/a9a5f41c-59b8-11e6-896a-138d23ef9613.png)
+![update marker](https://cloud.githubusercontent.com/assets/16913478/17876064/bf93e5f8-6909-11e6-88a2-e79a2ad7ff03.png)
 ### get cosumer journal list  
-![get journals list](https://cloud.githubusercontent.com/assets/16913478/17365416/a9def730-59b8-11e6-84ff-5cef2157b8a6.png)
+![get journals list](https://cloud.githubusercontent.com/assets/16913478/17854908/30e361aa-68a8-11e6-9a38-0fa2a57fd05c.png)
 ### journals GC  
-![journal gc](https://cloud.githubusercontent.com/assets/16913478/17475951/11d8c048-5d90-11e6-9b38-dbc0071d34a5.png)
+![journal gc](https://cloud.githubusercontent.com/assets/16913478/17876063/bf0f4df2-6909-11e6-8847-3263de598550.png)
