@@ -1,3 +1,10 @@
+###s3 key description  
+* /journals/${vol_id}/${counter}: major key, where ${vol_id} represents volume id, ${counter} represents a sequence number, each counter mapping to a journal file, every major key stores a journal file path and the journal's status in its value.  
+* /sessions/writer/${vol_id}/${uuid}/${counter}: minor key, where ${uuid} represents a writer's id. This key keeps two message:(1) which journal is opening and (2) who open the journal. when the writer was crashed, dr server will sealed the journals opened by this writer.  
+* /sealed/${vol_id}/${counter}: minor key, which indexing the sealed journals, and the sealed journals can be grouped by volume id  
+* /recycled/${vol_id}/${counter}: minor key, which mapping to a consumed journal, and journal will be recycled or deleted after a scheduled time  
+* the minor keys have no value  
+
 ### get writable volume journals  
 ![get volume journals](https://cloud.githubusercontent.com/assets/16913478/17876151/7910ffc0-690a-11e6-9d67-5ae6dabb6033.png)
 ### seal volume journals  
