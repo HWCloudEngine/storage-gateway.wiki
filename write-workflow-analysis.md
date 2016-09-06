@@ -1,1 +1,1 @@
-![](![journal_write_sequnce](https://cloud.githubusercontent.com/assets/17333365/18265771/f0630d8a-7449-11e6-8ca7-4f74ca13269f.png))
+![journal_write_sequnce](https://cloud.githubusercontent.com/assets/17333365/18265771/f0630d8a-7449-11e6-8ca7-4f74ca13269f.png)
