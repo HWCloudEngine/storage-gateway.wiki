@@ -3,6 +3,10 @@
 * /sessions/writer/${vol_id}/${uuid}/${counter}: minor key, where ${uuid} represents a writer's id. This key keeps two message:(1) which journal is opening and (2) who open the journal. when the writer was crashed, dr server will sealed the journals opened by this writer.  
 * /sealed/${vol_id}/${counter}: minor key, which indexing the sealed journals, and the sealed journals can be grouped by volume id  
 * /recycled/${vol_id}/${counter}: minor key, which mapping to a consumed journal, and journal will be recycled or deleted after a scheduled time  
+* /markers/${vol_id}/${type}: major key, which save the writer or consumer markers(latest used journal's name and offset); the ${type} contains:  
+1. REPLAYER, marker of journal replayer, local(source) and remote replayer included;  
+2. REPLICATOR, marker of local replicator  
+3. WRITER, marker of producer  
 * the minor keys have no value  
 
 ### get writable volume journals  
@@ -16,4 +20,8 @@
 ### get cosumer journal list  
 ![get journals list](https://cloud.githubusercontent.com/assets/16913478/17854908/30e361aa-68a8-11e6-9a38-0fa2a57fd05c.png)
 ### journals GC  
-![journal gc](https://cloud.githubusercontent.com/assets/16913478/17876063/bf0f4df2-6909-11e6-8847-3263de598550.png)
+![journal gc](https://cloud.githubusercontent.com/assets/16913478/17876063/bf0f4df2-6909-11e6-8847-3263de598550.png)  
+### replication
+![replication](https://cloud.githubusercontent.com/assets/16913478/19217461/27d8cf92-8e0e-11e6-8854-be33c73867cb.png)  
+### remote replay  
+![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217462/27ff2868-8e0e-11e6-97b3-ffa95083d55f.png)
