@@ -24,4 +24,4 @@
 ### replication
 ![replication](https://cloud.githubusercontent.com/assets/16913478/19217461/27d8cf92-8e0e-11e6-8854-be33c73867cb.png)  
 ### remote replay  
-![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217462/27ff2868-8e0e-11e6-97b3-ffa95083d55f.png)
+![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217540/1dc25558-8e10-11e6-9afd-29a5717548ee.png)
