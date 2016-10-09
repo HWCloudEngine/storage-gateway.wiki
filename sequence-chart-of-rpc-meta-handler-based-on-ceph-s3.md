@@ -4,9 +4,9 @@
 * /sealed/${vol_id}/${counter}: minor key, which indexing the sealed journals, and the sealed journals can be grouped by volume id  
 * /recycled/${vol_id}/${counter}: minor key, which mapping to a consumed journal, and journal will be recycled or deleted after a scheduled time  
 * /markers/${vol_id}/${type}: major key, which save the writer or consumer markers(latest used journal's name and offset); the ${type} contains:  
-1. REPLAYER, marker of journal replayer, local(source) and remote replayer included;  
-2. REPLICATOR, marker of local replicator  
-3. WRITER, marker of producer  
+    1. REPLAYER, marker of journal replayer, local(source) and remote replayer included;  
+    2. REPLICATOR, marker of local replicator  
+    3. WRITER, marker of producer  
 * the minor keys have no value  
 
 ### get writable volume journals  
