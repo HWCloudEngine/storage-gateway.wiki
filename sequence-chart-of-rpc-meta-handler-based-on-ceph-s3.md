@@ -22,6 +22,6 @@
 ### journals GC  
 ![journal gc](https://cloud.githubusercontent.com/assets/16913478/17876063/bf0f4df2-6909-11e6-8847-3263de598550.png)  
 ### replication
-![replication](https://cloud.githubusercontent.com/assets/16913478/19217461/27d8cf92-8e0e-11e6-8854-be33c73867cb.png)  
+![replication](https://cloud.githubusercontent.com/assets/16913478/19335264/9c462784-9134-11e6-901a-4a378cefd8c1.png)
 ### remote replay  
 ![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217540/1dc25558-8e10-11e6-9afd-29a5717548ee.png)
