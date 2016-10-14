@@ -24,4 +24,8 @@
 ### replication
 ![replication](https://cloud.githubusercontent.com/assets/16913478/19335264/9c462784-9134-11e6-901a-4a378cefd8c1.png)
 ### remote replay  
-![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217540/1dc25558-8e10-11e6-9afd-29a5717548ee.png)
+![replicate_replay](https://cloud.githubusercontent.com/assets/16913478/19217540/1dc25558-8e10-11e6-9afd-29a5717548ee.png)  
+### disable volume replication  
+![disable_sg_replication](https://cloud.githubusercontent.com/assets/16913478/19382930/dcc36c26-9234-11e6-9a6e-82fe8c357d5a.png)  
+### enalbe volume replication  
+![enable_sg_replication](https://cloud.githubusercontent.com/assets/16913478/19382931/dcc8c7e8-9234-11e6-88aa-1eecad03616d.png)  
