@@ -3,10 +3,13 @@
 * /sessions/writer/${vol_id}/${uuid}/${counter}: minor key, where ${uuid} represents a writer's id. This key keeps two message:(1) which journal is opening and (2) who open the journal. when the writer was crashed, dr server will sealed the journals opened by this writer.  
 * /sealed/${vol_id}/${counter}: minor key, which indexing the sealed journals, and the sealed journals can be grouped by volume id  
 * /recycled/${vol_id}/${counter}: minor key, which mapping to a consumed journal, and journal will be recycled or deleted after a scheduled time  
-* /markers/${vol_id}/${type}: major key, which save the producer or consumer markers(latest used journal's name and offset); the ${type} can be:  
-    1. REPLAYER, marker of journal replayer, local(source) and remote replayer included;  
-    2. REPLICATOR, marker of replicator, mainly used by local replicator to indicate where to start replicating next time  
-    3. WRITER, marker of producer, mainly used by remote replicator to indicate the end marker which can be replayed  
+* /markers/${vol_id}/${type}/${role}: major key, which save the producer or consumer markers(latest used journal's name and offset);   
+the ${type} can be:  
+    1. consumer,which save the marker where to start consuming next time  
+    2. producer,which save the end marker where consuming to  
+the ${role} can be:  
+    1. REPLAYER, which replay journals to local volume;  
+    2. REPLICATOR, which replicate journals to remote sg site   
 * the minor keys have no value  
 
 ### get writable volume journals  
