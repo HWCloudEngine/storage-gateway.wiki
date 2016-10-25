@@ -28,7 +28,7 @@ issues:
 
 
 ### SGDriver
-![sgdriver](https://cloud.githubusercontent.com/assets/14071018/19671674/064d280e-9aa3-11e6-8084-2750bd38ae54.png)
+![sgdriver](https://cloud.githubusercontent.com/assets/14071018/19671718/402227e6-9aa3-11e6-875e-4e0662c106e0.png)
 
 
 
