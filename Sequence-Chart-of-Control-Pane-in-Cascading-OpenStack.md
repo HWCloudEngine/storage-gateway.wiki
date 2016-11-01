@@ -27,8 +27,8 @@ issues:
 ![cascaded failover](https://cloud.githubusercontent.com/assets/14071018/19670912/98ea45bc-9a9d-11e6-9b22-4e860d398eed.png)
 
 
-### SGDriver
-![sgdriver](https://cloud.githubusercontent.com/assets/14071018/19883058/e8c0b5e4-a04c-11e6-9e81-0c8b9d82c1a8.png)
+### SGDriver(VolumeDriver)
+![sgdriver-2](https://cloud.githubusercontent.com/assets/14071018/19883624/4e8953d8-a050-11e6-917b-43bf9eab9425.png)
 
 
 
