@@ -1,9 +1,9 @@
 # snapshot create 
-![snapshotcreate](https://cloud.githubusercontent.com/assets/17333365/19918935/52136c36-a10a-11e6-8192-287914288340.png)
+![snapshotcreate](https://cloud.githubusercontent.com/assets/17333365/19927606/6947ef8c-a135-11e6-87b5-ce47d72f18bc.png)
 # snapshot cow
-![snapshotcow](https://cloud.githubusercontent.com/assets/17333365/19918949/6cebe132-a10a-11e6-9575-95ad3dcd9eab.png)
+![snapshotcow](https://cloud.githubusercontent.com/assets/17333365/19927611/6c2b0720-a135-11e6-91d7-eff075e0bc26.png)
 # snapshot read 
-![readsnapshot](https://cloud.githubusercontent.com/assets/17333365/19918954/7e38ace0-a10a-11e6-8af1-084268cc181e.png)
+![snapshotread](https://cloud.githubusercontent.com/assets/17333365/19927617/6e57af4e-a135-11e6-8780-7eae919f1f86.png)
 # snapshot list
 ![listsnapshot](https://cloud.githubusercontent.com/assets/17333365/19918955/82b31e72-a10a-11e6-8ab2-9c1f91b4a318.png)
 # snapshot diff  
