@@ -9,6 +9,6 @@
 # snapshot diff  
 ![snapshot_diff](https://cloud.githubusercontent.com/assets/16913472/19954150/b27a44cc-a1b0-11e6-8016-51705850925f.png)  
 # snapshot rollback  
-![snapshot_rollback](https://cloud.githubusercontent.com/assets/16913472/19882968/63cd90d2-a04c-11e6-959f-8938315e56ef.png)  
+![snapshot_rollback](https://cloud.githubusercontent.com/assets/16913472/19954420/33b8d808-a1b3-11e6-8359-d69788b8494d.png)  
 # snapshot delete  
 ![snapshot_delete](https://cloud.githubusercontent.com/assets/16913472/19882988/7f3c15fa-a04c-11e6-9b46-b1edf22d64d8.png)  
