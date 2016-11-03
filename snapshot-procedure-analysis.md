@@ -7,7 +7,7 @@
 # snapshot list
 ![listsnapshot](https://cloud.githubusercontent.com/assets/17333365/19918955/82b31e72-a10a-11e6-8ab2-9c1f91b4a318.png)
 # snapshot diff  
-![snapshot_diff](https://cloud.githubusercontent.com/assets/16913472/19878757/8e02df12-a027-11e6-9e17-b009c595b06c.png)  
+![snapshot_diff](https://cloud.githubusercontent.com/assets/16913472/19954150/b27a44cc-a1b0-11e6-8016-51705850925f.png)  
 # snapshot rollback  
 ![snapshot_rollback](https://cloud.githubusercontent.com/assets/16913472/19882968/63cd90d2-a04c-11e6-959f-8938315e56ef.png)  
 # snapshot delete  
