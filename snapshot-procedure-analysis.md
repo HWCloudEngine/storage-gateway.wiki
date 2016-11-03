@@ -11,4 +11,5 @@
 # snapshot rollback  
 ![snapshot_rollback](https://cloud.githubusercontent.com/assets/16913472/19954420/33b8d808-a1b3-11e6-8359-d69788b8494d.png)  
 # snapshot delete  
-![snapshot_delete](https://cloud.githubusercontent.com/assets/16913472/19882988/7f3c15fa-a04c-11e6-9b46-b1edf22d64d8.png)  
+![snapshot_delete](https://cloud.githubusercontent.com/assets/16913472/19954626/a2df67c8-a1b4-11e6-8605-61d0f5354d4b.png)  
+ 
