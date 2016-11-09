@@ -13,7 +13,7 @@
 # snapshot delete  
 ![snapshot_delete](https://cloud.githubusercontent.com/assets/16913472/19954626/a2df67c8-a1b4-11e6-8605-61d0f5354d4b.png)  
 # snapshot class diagram  
-![snapshot_class_design](https://cloud.githubusercontent.com/assets/16913472/20124123/199a6b0c-a65f-11e6-98ef-66347f944298.png)  
+![snapshot_class_design](https://cloud.githubusercontent.com/assets/16913472/20124222/c5173f46-a65f-11e6-869c-9f6588865b8e.png)  
   
 
  
