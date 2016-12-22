@@ -1,0 +1,39 @@
+# API Sequences
+* enable-sg
+![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21424836/31ffa0b6-c880-11e6-8cd2-bc747baf7295.png)
+
+* disable-sg
+![disable-sg](https://cloud.githubusercontent.com/assets/14071018/21424862/6445747e-c880-11e6-91f3-ea415d51b440.png)
+
+* create-replication
+![create-replication](https://cloud.githubusercontent.com/assets/14071018/21424872/7f86da20-c880-11e6-881c-ae89c591296e.png)
+
+* delete_replication
+![delete-replication](https://cloud.githubusercontent.com/assets/14071018/21424898/bb1676ae-c880-11e6-9b8a-695e56da63da.png)
+
+* disable_replication
+![disable-replication](https://cloud.githubusercontent.com/assets/14071018/21424915/dcbcca1a-c880-11e6-92e4-ea9a7e804a2d.png)
+
+* enable_replication
+![enable-replication](https://cloud.githubusercontent.com/assets/14071018/21424926/edf01ad0-c880-11e6-8923-c926aa95ab2c.png)
+
+* failover_replication
+![failover-replication](https://cloud.githubusercontent.com/assets/14071018/21424936/03232d2a-c881-11e6-9111-61ac9d1c1273.png)
+
+* reverse_replication
+![reverse-replication](https://cloud.githubusercontent.com/assets/14071018/21424949/1344b23c-c881-11e6-8afa-b2b60ab02664.png)
+
+* create_snapshot
+![create-snapshot](https://cloud.githubusercontent.com/assets/14071018/21424972/33c77670-c881-11e6-96d6-938f19d6781a.png)
+
+* delete_snapshot
+![delete-snapshot](https://cloud.githubusercontent.com/assets/14071018/21424973/36aa0222-c881-11e6-9cd6-b8319b563e22.png)
+
+* create_backup
+![create-backup](https://cloud.githubusercontent.com/assets/14071018/21424983/532d2fe6-c881-11e6-9d03-c8b825f8e77b.png)
+
+* delete_backup
+![delete-backup](https://cloud.githubusercontent.com/assets/14071018/21425007/5f4ebf1a-c881-11e6-90ed-3e3e2080fa78.png)
+
+* restore_backup
+![restore-backup](https://cloud.githubusercontent.com/assets/14071018/21425023/6e6f5afe-c881-11e6-9290-3106d3908b02.png)
