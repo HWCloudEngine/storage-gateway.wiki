@@ -1,6 +1,10 @@
 ## high-level architecture
 ![high-level](https://cloud.githubusercontent.com/assets/14071018/21425856/7febd28a-c886-11e6-8107-b40b8210099b.png)
 
+[wei] 
+1. arbitrator is not a module of SGS manager but a module of SG?
+2. SG driver should communicate with arbitrator and SG client?
+
 ## database tables
 * volume
 
@@ -15,6 +19,11 @@
 | replicate_peer     | uuid    | true     |         |         |          |
 | replicate_mode     | varchar | true     |         |         |          |
 | access_mode        | varchar | true     |         |         |          |
+
+[wei] 
+1. SG won't overwrite az nor size. Don't maintain redundant fields in cinder and SG tables.
+2. Instead of keeping replicate_peer, but keep refernce to table replication. Persist replication Id to keep relation to replication table, in case disable SG while it's still included in a replication.
+3. Merge replicate status with sg_status (status).  Check available/attached volume transit to status enabled replication etc.  Same as backup/snapshot, You don't need a separate status.
 
 * replication
 
@@ -64,6 +73,8 @@
 | availability-zone  | varchar | true     |         |         |          |
 | replication-zone   | varchar | true     |         |         |          |
 | status             | varchar | true     |         |         |          |
+
+[wei] why persist sg client in DB?
 
 * sg-attachment
 
