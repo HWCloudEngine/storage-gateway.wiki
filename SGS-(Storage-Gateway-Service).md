@@ -20,6 +20,7 @@
 
 | Filed              | Type    | Nullable | Key     | Default | Extra
 |:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
 | status             | varchar | true     |         |         |          |
 | master_volume      | uuid    | true     |         |         |          |
 | slave_volume       | uuid    | true     |         |         |          |
@@ -48,6 +49,7 @@
 
 | Filed              | Type    | Nullable | Key     | Default | Extra
 |:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
 | volume_id          | uuid    | false    | MUL     |         |          |
 | status             | varchar | true     |         |         |          |
 | size               | int     | true     |         |         |          |
