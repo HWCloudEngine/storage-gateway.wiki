@@ -1,7 +1,7 @@
 ## high-level architecture
 ![high-level](https://cloud.githubusercontent.com/assets/14071018/21425856/7febd28a-c886-11e6-8107-b40b8210099b.png)
 
-## DataBase Tables
+## database tables
 * volume
 
 | Filed              | Type    | Nullable | Key     | Default | Extra
@@ -72,7 +72,13 @@
 | volume_id          | uuid    | false    | MUL     |         |          |
 | mountpoint         | varchar | true     |         |         |          |
 
-##  API Sequences
+## class-modal
+![class-modal](https://cloud.githubusercontent.com/assets/14071018/21446038/3c0a9076-c8fc-11e6-8c19-ee954877d85b.png)
+
+## api-class
+![api-class](https://cloud.githubusercontent.com/assets/14071018/21446046/4ef801c8-c8fc-11e6-9d2d-11c92ef43a90.png)
+
+##  api sequences
 ### volume apis
 * enable-sg
 ![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21424836/31ffa0b6-c880-11e6-8cd2-bc747baf7295.png)
