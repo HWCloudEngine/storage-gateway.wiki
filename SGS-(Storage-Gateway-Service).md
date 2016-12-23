@@ -1,15 +1,86 @@
-# high-level architecture
+## high-level architecture
 ![high-level](https://cloud.githubusercontent.com/assets/14071018/21425856/7febd28a-c886-11e6-8107-b40b8210099b.png)
 
-# API Sequences
-## volume apis
+## DataBase Tables
+* volume
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| availability-zone  | varchar | true     |         |         |          |
+| replication-zone   | varchar | true     |         |         |          |
+| size               | int     | true     |         |         |          |
+| sg_status          | varchar | true     |         |         |          |
+| replicate_status   | varchar | true     |         |         |          |
+| replicate_peer     | uuid    | true     |         |         |          |
+| replicate_mode     | varchar | true     |         |         |          |
+| access_mode        | varchar | true     |         |         |          |
+
+* replication
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| status             | varchar | true     |         |         |          |
+| master_volume      | uuid    | true     |         |         |          |
+| slave_volume       | uuid    | true     |         |         |          |
+
+* volume_attachment
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| volume_id          | uuid    | false    | MUL     |         |          |
+| instance_id        | uuid    | true     |         |         |          |
+| attach_status      | varchar | true     |         |         |          |
+| attach_mode        | varchar | true     |         |         |          |
+
+* snapshot
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| volume_id          | uuid    | false    | MUL     |         |          |
+| status             | varchar | true     |         |         |          |
+| availability-zone  | varchar | true     |         |         |          |
+| replication-zone   | varchar | true     |         |         |          |
+
+* backup
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| volume_id          | uuid    | false    | MUL     |         |          |
+| status             | varchar | true     |         |         |          |
+| size               | int     | true     |         |         |          |
+| availability-zone  | varchar | true     |         |         |          |
+| replication-zone   | varchar | true     |         |         |          |
+
+* sg-client
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| availability-zone  | varchar | true     |         |         |          |
+| replication-zone   | varchar | true     |         |         |          |
+| status             | varchar | true     |         |         |          |
+
+* sg-attachment
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| sg_id              | uuid    | false    | MUL     |         |          |
+| volume_id          | uuid    | false    | MUL     |         |          |
+| mountpoint         | varchar | true     |         |         |          |
+
+##  API Sequences
+### volume apis
 * enable-sg
 ![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21424836/31ffa0b6-c880-11e6-8cd2-bc747baf7295.png)
 
 * disable-sg
 ![disable-sg](https://cloud.githubusercontent.com/assets/14071018/21424862/6445747e-c880-11e6-91f3-ea415d51b440.png)
 
-## replication/replicate apis
+### replication/replicate apis
 * create-replication
 ![create-replication](https://cloud.githubusercontent.com/assets/14071018/21424872/7f86da20-c880-11e6-881c-ae89c591296e.png)
 
@@ -28,14 +99,14 @@
 * reverse_replication
 ![reverse-replication](https://cloud.githubusercontent.com/assets/14071018/21424949/1344b23c-c881-11e6-8afa-b2b60ab02664.png)
 
-## snapshot apis
+### snapshot apis
 * create_snapshot
 ![create-snapshot](https://cloud.githubusercontent.com/assets/14071018/21424972/33c77670-c881-11e6-96d6-938f19d6781a.png)
 
 * delete_snapshot
 ![delete-snapshot](https://cloud.githubusercontent.com/assets/14071018/21424973/36aa0222-c881-11e6-9cd6-b8319b563e22.png)
 
-## backup apis
+### backup apis
 * create_backup
 ![create-backup](https://cloud.githubusercontent.com/assets/14071018/21424983/532d2fe6-c881-11e6-9d03-c8b825f8e77b.png)
 
