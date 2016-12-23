@@ -24,7 +24,7 @@
 [wei] 
 1. SG won't overwrite az nor size. Don't maintain redundant fields in cinder and SG tables.
 
-2. Instead of keeping replicate_peer, but keep refernce to table replication. Persist replication Id to keep relation to replication table, in case disable SG while it's still included in a replication.
+2. Beyond keeping replicate_peer, we should keep reference to table replication as well. Persist replication Id to keep relation to replication table, in case disable SG while it's still included in a replication.
 
 3. Merge replicate status with sg_status (status).  Check available/attached volume transit to status enabled replication etc.  Same as backup/snapshot, You don't need a separate status.
 
@@ -98,6 +98,10 @@
 ### volume apis
 * enable-sg
 ![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21424836/31ffa0b6-c880-11e6-8cd2-bc747baf7295.png)
+
+[wei]
+1. why get sg_client in cascading layer? sg_client may get restarted/failed time by time, don't persist them in control plane, it's SG cluster's own business;
+2. Consider cinder's reference to SG table: 1. detach cinder volume while sg_status enabled; 2. disabled sg volume could be a garbage in sg table, similar to deleted cinder volume; 
 
 * disable-sg
 ![disable-sg](https://cloud.githubusercontent.com/assets/14071018/21424862/6445747e-c880-11e6-91f3-ea415d51b440.png)
