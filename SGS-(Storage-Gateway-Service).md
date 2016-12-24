@@ -1,10 +1,5 @@
 ## high-level architecture
-![high-level](https://cloud.githubusercontent.com/assets/14071018/21425856/7febd28a-c886-11e6-8107-b40b8210099b.png)
-
-[wei] 
-1. arbitrator is not a module of SGS manager but a module of SG?
-
-2. SG driver should communicate with arbitrator and SG client?
+![high-level](https://cloud.githubusercontent.com/assets/14071018/21464928/f8b5d124-c9c7-11e6-8fb1-eb46ba30650a.png)
 
 ## database tables
 * volume
@@ -12,21 +7,11 @@
 | Filed              | Type    | Nullable | Key     | Default | Extra
 |:--                 |:--      |:--       |:--      |:--      |:-- 
 | id                 | uuid    | false    | PRI     |         |          |
-| availability-zone  | varchar | true     |         |         |          |
-| replication-zone   | varchar | true     |         |         |          |
-| size               | int     | true     |         |         |          |
 | sg_status          | varchar | true     |         |         |          |
-| replicate_status   | varchar | true     |         |         |          |
-| replicate_peer     | uuid    | true     |         |         |          |
+| replication-zone   | varchar | true     |         |         |          |
+| previous_status    | varchar | true     |         |         |          |
 | replicate_mode     | varchar | true     |         |         |          |
 | access_mode        | varchar | true     |         |         |          |
-
-[wei] 
-1. SG won't overwrite az nor size. Don't maintain redundant fields in cinder and SG tables.
-
-2. Beyond keeping replicate_peer, we should keep reference to table replication as well. Persist replication Id to keep relation to replication table, in case disable SG while it's still included in a replication.
-
-3. Merge replicate status with sg_status (status).  Check available/attached volume transit to status enabled replication etc.  Same as backup/snapshot, You don't need a separate status.
 
 * replication
 
@@ -34,8 +19,8 @@
 |:--                 |:--      |:--       |:--      |:--      |:-- 
 | id                 | uuid    | false    | PRI     |         |          |
 | status             | varchar | true     |         |         |          |
-| master_volume      | uuid    | true     |         |         |          |
-| slave_volume       | uuid    | true     |         |         |          |
+| master_volume      | uuid    | true     | MUL     |         |          |
+| slave_volume       | uuid    | true     | MUL     |         |          |
 
 * volume_attachment
 
@@ -55,7 +40,6 @@
 | volume_id          | uuid    | false    | MUL     |         |          |
 | status             | varchar | true     |         |         |          |
 | availability-zone  | varchar | true     |         |         |          |
-| replication-zone   | varchar | true     |         |         |          |
 
 * backup
 
@@ -66,27 +50,6 @@
 | status             | varchar | true     |         |         |          |
 | size               | int     | true     |         |         |          |
 | availability-zone  | varchar | true     |         |         |          |
-| replication-zone   | varchar | true     |         |         |          |
-
-* sg-client
-
-| Filed              | Type    | Nullable | Key     | Default | Extra
-|:--                 |:--      |:--       |:--      |:--      |:-- 
-| id                 | uuid    | false    | PRI     |         |          |
-| availability-zone  | varchar | true     |         |         |          |
-| replication-zone   | varchar | true     |         |         |          |
-| status             | varchar | true     |         |         |          |
-
-[wei] why persist sg client in DB?
-
-* sg-attachment
-
-| Filed              | Type    | Nullable | Key     | Default | Extra
-|:--                 |:--      |:--       |:--      |:--      |:-- 
-| id                 | uuid    | false    | PRI     |         |          |
-| sg_id              | uuid    | false    | MUL     |         |          |
-| volume_id          | uuid    | false    | MUL     |         |          |
-| mountpoint         | varchar | true     |         |         |          |
 
 ## class-modal
 ![class-modal](https://cloud.githubusercontent.com/assets/14071018/21446038/3c0a9076-c8fc-11e6-8c19-ee954877d85b.png)
@@ -97,33 +60,32 @@
 ##  api sequences
 ### volume apis
 * enable-sg
-![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21424836/31ffa0b6-c880-11e6-8cd2-bc747baf7295.png)
+![enable-sg](https://cloud.githubusercontent.com/assets/14071018/21464879/22387382-c9c6-11e6-883b-014732b01bba.png)
 
 [wei]
-1. why get sg_client in cascading layer? sg_client may get restarted/failed time by time, don't persist them in control plane, it's SG cluster's own business;
-2. Consider cinder's reference to SG table: 1. detach cinder volume while sg_status enabled; 2. disabled sg volume could be a garbage in sg table, similar to deleted cinder volume; 
+Consider cinder's reference to SG table: 1. detach cinder volume while sg_status enabled; 2. disabled sg volume could be a garbage in sg table, similar to deleted cinder volume; 
 
 * disable-sg
-![disable-sg](https://cloud.githubusercontent.com/assets/14071018/21424862/6445747e-c880-11e6-91f3-ea415d51b440.png)
+![disable-sg](https://cloud.githubusercontent.com/assets/14071018/21464880/35b30814-c9c6-11e6-93a7-ba050ca917b5.png)
 
 ### replication/replicate apis
 * create-replication
-![create-replication](https://cloud.githubusercontent.com/assets/14071018/21424872/7f86da20-c880-11e6-881c-ae89c591296e.png)
+![create-replication](https://cloud.githubusercontent.com/assets/14071018/21465040/ccb4ad0c-c9cc-11e6-800c-610ec1079e4e.png)
 
 * delete_replication
-![delete-replication](https://cloud.githubusercontent.com/assets/14071018/21424898/bb1676ae-c880-11e6-9b8a-695e56da63da.png)
+![delete-replication](https://cloud.githubusercontent.com/assets/14071018/21465043/e61a0ada-c9cc-11e6-85ad-c92ba2f9fbe2.png)
 
 * disable_replication
-![disable-replication](https://cloud.githubusercontent.com/assets/14071018/21424915/dcbcca1a-c880-11e6-92e4-ea9a7e804a2d.png)
+![disable-replication](https://cloud.githubusercontent.com/assets/14071018/21465046/f0ef843a-c9cc-11e6-980c-a6826dc1ee9b.png)
 
 * enable_replication
-![enable-replication](https://cloud.githubusercontent.com/assets/14071018/21424926/edf01ad0-c880-11e6-8923-c926aa95ab2c.png)
+![enable-replication](https://cloud.githubusercontent.com/assets/14071018/21465047/fd1a4b50-c9cc-11e6-8859-2414f838cc9c.png)
 
 * failover_replication
-![failover-replication](https://cloud.githubusercontent.com/assets/14071018/21424936/03232d2a-c881-11e6-9111-61ac9d1c1273.png)
+![failover-replication](https://cloud.githubusercontent.com/assets/14071018/21465054/1961af56-c9cd-11e6-871e-09e10bf6dc39.png)
 
 * reverse_replication
-![reverse-replication](https://cloud.githubusercontent.com/assets/14071018/21424949/1344b23c-c881-11e6-8afa-b2b60ab02664.png)
+![reverse-replication](https://cloud.githubusercontent.com/assets/14071018/21465056/263b90e8-c9cd-11e6-8c7e-9e200126c0a2.png)
 
 ### snapshot apis
 * create_snapshot
