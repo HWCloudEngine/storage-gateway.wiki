@@ -8,7 +8,7 @@
      pros:  reduce code redundant with snapshot
             save storage space, snapshot may common refer backup data
      cons:  reduce code readability
-# decision:
+## 3. decision:
      choose solution 2
 
 # procedure:
