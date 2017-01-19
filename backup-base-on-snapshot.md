@@ -13,7 +13,7 @@
 
 # procedure:
 ## create backup  
-![backup](https://cloud.githubusercontent.com/assets/16913472/22089864/eb8c0ab6-de28-11e6-9985-f706c3f642a7.png)  
+  ![backup](https://cloud.githubusercontent.com/assets/16913472/22090224/51240872-de2b-11e6-8d68-0f7bfb59c270.png)
 ### issue  
     maintain backup meta and snapshot meta together or divided  
     effective solve the backup meta and snapshot meta update collision
