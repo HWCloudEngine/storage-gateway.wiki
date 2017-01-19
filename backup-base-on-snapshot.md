@@ -23,7 +23,8 @@
 ### future  
     backup object and snapshot object share the same
     fully backup should sense which data invalid(file system sense or other), reduce backup data
-## delete backup
+## delete backup  
+![delete_bakup](https://cloud.githubusercontent.com/assets/16913472/22097110/533e249c-de5a-11e6-9f29-802e61ff3b9f.png)
 ## restore backup
 
 
