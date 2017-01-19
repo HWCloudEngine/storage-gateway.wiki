@@ -23,6 +23,8 @@
 ### future  
     backup object and snapshot object share the same
     fully backup should sense which data invalid(file system sense or other), reduce backup data
+## delete backup
+## restore backup
 
 
     
