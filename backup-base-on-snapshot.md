@@ -17,6 +17,12 @@
 ### issue  
     maintain backup meta and snapshot meta together or divided  
     effective solve the backup meta and snapshot meta update collision
+### current
+    backup object and snapshot object store individually, current not share for ease implement  
+    adopt async backup
+### future  
+    backup object and snapshot object share the same
+    fully backup should sense which data invalid(file system sense or other), reduce backup data
 
 
     
