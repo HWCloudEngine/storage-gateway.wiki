@@ -13,8 +13,10 @@
 
 # procedure:
 ## create backup  
-![backup](https://cloud.githubusercontent.com/assets/16913472/22089864/eb8c0ab6-de28-11e6-9985-f706c3f642a7.png)
-   issue
+![backup](https://cloud.githubusercontent.com/assets/16913472/22089864/eb8c0ab6-de28-11e6-9985-f706c3f642a7.png)  
+### issue  
+    maintain backup meta and snapshot meta together or divided  
+    effective solve the backup meta and snapshot meta update collision
 
 
     
