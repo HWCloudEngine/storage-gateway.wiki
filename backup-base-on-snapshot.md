@@ -25,7 +25,9 @@
     fully backup should sense which data invalid(file system sense or other), reduce backup data
 ## delete backup  
 ![delete_bakup](https://cloud.githubusercontent.com/assets/16913472/22097110/533e249c-de5a-11e6-9f29-802e61ff3b9f.png)
-## restore backup
+## restore backup  
+![restore_backup](https://cloud.githubusercontent.com/assets/16913472/22097579/bda8637c-de5c-11e6-842d-92b63e98df8d.png)
+## query backup
 
 
     
