@@ -17,6 +17,8 @@
 ### issue  
     maintain backup meta and snapshot meta together or divided  
     effective solve the backup meta and snapshot meta update collision
+    backup meta and data store in out band storage or path provided by user
+    backup meta and data store in object in object system or file in file system
 ### current
     backup object and snapshot object store individually, current not share for ease implement  
     adopt async backup
