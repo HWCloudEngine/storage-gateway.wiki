@@ -11,9 +11,13 @@ So for SG, the replication feature introduces another object: replication object
 ## Replication status transition ##
 
 red transitions are temporarily NOT implemented;
+
 ![replication status](pictures/storage-gateway/control-flow/replication status.png)
 
 
 ## Volume replicate status transition ##
-![volume replicate status](https://github.com/yinweiishere/pictures/blob/master/storage-gateway/control-flow/volume%20replicate%20status.png)
+
 red transitions are temporarily NOT implemented;
+
+![volume replicate status](https://github.com/yinweiishere/pictures/blob/master/storage-gateway/control-flow/volume%20replicate%20status.png)
+
