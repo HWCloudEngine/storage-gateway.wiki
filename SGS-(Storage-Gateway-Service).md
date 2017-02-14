@@ -7,8 +7,11 @@
 | Filed              | Type    | Nullable | Key     | Default | Extra
 |:--                 |:--      |:--       |:--      |:--      |:-- 
 | id                 | uuid    | false    | PRI     |         |          |
-| sg_status          | varchar | true     |         |         |          |
+| status             | varchar | true     |         |         |          |
+| replicate_status   | varchar | true     |         |         |          |
 | replication-zone   | varchar | true     |         |         |          |
+| replication_id     | uuid    | true     |         |         |          |
+| peer_volume        | varchar | true     |         |         |          |
 | previous_status    | varchar | true     |         |         |          |
 | replicate_mode     | varchar | true     |         |         |          |
 | access_mode        | varchar | true     |         |         |          |
@@ -21,6 +24,15 @@
 | status             | varchar | true     |         |         |          |
 | master_volume      | uuid    | true     | MUL     |         |          |
 | slave_volume       | uuid    | true     | MUL     |         |          |
+
+* checkpoint
+
+| Filed              | Type    | Nullable | Key     | Default | Extra
+|:--                 |:--      |:--       |:--      |:--      |:-- 
+| id                 | uuid    | false    | PRI     |         |          |
+| status             | varchar | true     |         |         |          |
+| master_snapshot    | uuid    | true     | MUL     |         |          |
+| slave_snapshot     | uuid    | true     | MUL     |         |          |
 
 * volume_attachment
 
@@ -40,6 +52,7 @@
 | volume_id          | uuid    | false    | MUL     |         |          |
 | status             | varchar | true     |         |         |          |
 | availability-zone  | varchar | true     |         |         |          |
+| checkpoint_id      | uuid    | true     |         |         |          |
 
 * backup
 
@@ -50,6 +63,8 @@
 | status             | varchar | true     |         |         |          |
 | size               | int     | true     |         |         |          |
 | availability-zone  | varchar | true     |         |         |          |
+| type               | varchar | true     |         |         |          |
+| destination        | varchar | true     |         |         |          |
 
 ## class-modal
 ![class-modal](https://cloud.githubusercontent.com/assets/14071018/21446038/3c0a9076-c8fc-11e6-8c19-ee954877d85b.png)
