@@ -19,5 +19,4 @@ red transitions are temporarily NOT implemented;
 
 red transitions are temporarily NOT implemented;
 
-![volume replicate status](https://github.com/yinweiishere/pictures/blob/master/storage-gateway/control-flow/volume%20replicate%20status.png)
-
+![volume replicate status](https://github.com/hgqislub/pictures/blob/master/storage-gateway/volume%20replicate%20status.png)
