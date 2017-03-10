@@ -16,9 +16,13 @@ server本身的逻辑是无状态的，server管理的所有数据对象（volum
 * partition：数据分片，为了快速加载某个node管理的元数据，我们将元数据管理进行了2层映射，由（node-->元数据）的映射方式更改为（node-->partition-->元数据）。这样做的好处是，仲裁模块Tooz只需要维护极少量的node-->partition的映射关系。
 
 ### 5、关键映射
-* node<-->vnode：采用一致性hash计算，默认每个node对应32个vnode，vnode信息不需要对外暴露，只在Tooz内部使用。
-* volume<-->partition: 采用固定数量的partition的方式，默认为1024个partition。采用**取余**的方式进行映射。hash(volume)%1024=partition_id
-* partition<-->node: hash(partition_id)-->找最近的vnode节点-->node。因为我们固定了partition数量，当系统启动，node节点数固定之后，就可以计算出所有partition和node的映射关系。当node发生增删时，需要重新计算partition和node的映射关系。因为partition
+* node<-->vnode：
+采用一致性hash计算，默认每个node对应32个vnode，vnode信息不需要对外暴露，只在Tooz内部使用。
+* volume<-->partition: 
+采用固定数量的partition的方式，默认为1024个partition。采用**取余**的方式进行映射。
+公式：hash(volume)%1024=partition_id
+* partition<-->node: 
+hash(partition_id)-->找最近的vnode节点-->node。因为我们固定了partition数量，当系统启动，node节点数固定之后，就可以计算出所有partition和node的映射关系。当node发生增删时，需要重新计算partition和node的映射关系。因为partition
 数量和node数量不大，并且只有node视图发生变化才触发更新操作，所以整体的更新不会成为系统瓶颈。
 partition--->node采用hash计算。node-->partitions列表采用映射表（保存在Tooz内存中，如果丢失则通过计算重建）
 
@@ -39,4 +43,4 @@ Tooz作为python库，只有python API。我们sgserver使用的c++编写，该�
 * sgserver“自杀”流程：当sgserver与Tooz断开之后，sgserver需要进入停止接受sgclient发来的新请求，以最小粒度为单位尽快停止正在进行的io请求，停止所有的后台定时任务。
 
 ## 四、多实例UML时序图
-![multi-server instance](https://github.com/hgqislub/pictures/blob/master/storage-gateway/multi_server_instance.svg)
+![multi-server instance](https://github.com/hgqislub/pictures/blob/master/storage-gateway/multi%20server%20instance.png)
