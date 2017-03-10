@@ -32,11 +32,14 @@ partition--->node采用hash计算。node-->partitions列表采用映射表（保
 处理此问题方法有：
 * 主动法：常用方法可使用SCSI设备硬件锁，可以彻底解决IO fencing问题，但需要SCSI硬件支持，只有获取SCSI锁才能写设备，否则只能等待。我们的场景中应该需要小于等于partition粒度的锁才能防止IO fencing。
 * 被动法：网络隔离的节点，感知到与Tooz心跳断开，采取停止下发io的操作，并“自杀”退出。其他node等待一段时间（通常为预估的最大IO时间延迟），然后再进行数据接管。还是有一定概率存在IO fencing的问题。
+
 ### 2、Tooz接口扩充
 Tooz目前只提供了3个基本功能（集群管理，分布式锁，选主），虽然接口简洁，部署简单，调用起来也很方便。但是Tooz只有get_node(data)获取node信息的接口，并没有get_partitions(nodes)获取partitions集合的接口。所以需要对开源项目Tooz进行接口扩展，这是否会对产品化造成影响？
 Tooz作为python库，只有python API。我们sgserver使用的c++编写，该如何对接？
+
 ### 3、sgserver元数据存储方式统一
 目前snapshot和backup的元数据存放在rockDB中，volume和relication的元数据放在S3中，两种存储方式需要统一，sgserver在多实例管理时才能行为统一处理sgserver和partition的映射关系。
+
 ### 4、现有代码流程变更
 * sgclient端：访问Tooz获取node模块，Tooz检测到node不可服务之后重试获取node模块，
 * sgserver集群：sgserver与Tooz心跳模块(heartbeat)，sgserver对集群的watch模块(watch_join/leave_group),Tooz对于partition和node的rebalance模块。
