@@ -22,16 +22,22 @@ server本身的逻辑是无状态的，server管理的所有数据对象（volum
 采用固定数量的partition的方式，默认为1024个partition。采用**取余**的方式进行映射。
 公式：hash(volume)%1024=partition_id
 * partition<-->node: 
-hash(partition_id)-->找最近的vnode节点-->node。因为我们固定了partition数量，当系统启动，node节点数固定之后，就可以计算出所有partition和node的映射关系。当node发生增删时，需要重新计算partition和node的映射关系。因为partition
-数量和node数量不大，并且只有node视图发生变化才触发更新操作，所以整体的更新不会成为系统瓶颈。
-partition--->node采用hash计算。node-->partitions列表采用映射表（保存在Tooz内存中，如果丢失则通过计算重建）
+  1. 计算方式：
+
+    hash(partition_id)-->找最近的vnode节点-->node。(一致性hash原理计算)
+
+    node-->partitions列表采用映射表（保存在Tooz内存中，如果丢失则通过计算重建）
+  2. 初始化：因为我们固定了partition数量，当系统启动，node节点数固定之后，就可以计算出所有partition和node的映射关系。
+  3. 更新：当node发生增删时，需要重新计算partition和node的映射关系。
+  4. 性能影响：因为partition数量和node数量不大，并且只有node视图发生变化才触发更新操作，所以整体的更新不会成为系统瓶颈。
 
 ## 二、疑难点分析
 ### 1、节点切换时IO Fencing
 虽然Tooz可以实现集群管理，当有节点增删的时候，通知剩余的存活节点进行后事处理。但是因为网络隔离的存在，可能有node和Tooz断开连接，但是node和后端共享存储还有IO正在下发。此时如果其他node接管其业务，就会存在两个node写一个对象，即IO fencing。
 处理此问题方法有：
-* 主动法：常用方法可使用SCSI设备硬件锁，可以彻底解决IO fencing问题，但需要SCSI硬件支持，只有获取SCSI锁才能写设备，否则只能等待。我们的场景中应该需要小于等于partition粒度的锁才能防止IO fencing。
-* 被动法：网络隔离的节点，感知到与Tooz心跳断开，采取停止下发io的操作，并“自杀”退出。其他node等待一段时间（通常为预估的最大IO时间延迟），然后再进行数据接管。还是有一定概率存在IO fencing的问题。
+* 硬件锁抢占法：常用方法可使用SCSI设备硬件锁，可以彻底解决IO fencing问题，但需要SCSI硬件支持，只有获取SCSI锁才能写设备，否则只能等待。SCSI还支持抢占，其他节点调用抢占命令来接管原节点IO。
+* 超时等待法：处于网络隔离状态的节点，感知到与Tooz心跳断开，采取停止下发io的操作，并“自杀”退出。其他node等待一段时间（通常为预估的最大IO时间延迟），然后再进行数据接管。还是有一定概率存在IO fencing的问题。
+* 超时等待+软件锁法：我们的场景中应该需要小于等于partition粒度的锁才能防止IO fencing。对partition内部的DB加文件锁，其他节点等待原节点释放write锁之后，再接管其IO。
 
 ### 2、Tooz接口扩充
 Tooz目前只提供了3个基本功能（集群管理，分布式锁，选主），虽然接口简洁，部署简单，调用起来也很方便。但是Tooz只有get_node(data)获取node信息的接口，并没有get_partitions(nodes)获取partitions集合的接口。所以需要对开源项目Tooz进行接口扩展，这是否会对产品化造成影响？
@@ -45,5 +51,5 @@ Tooz作为python库，只有python API。我们sgserver使用的c++编写，该�
 * sgserver集群：sgserver与Tooz心跳模块(heartbeat)，sgserver对集群的watch模块(watch_join/leave_group),Tooz对于partition和node的rebalance模块。
 * sgserver“自杀”流程：当sgserver与Tooz断开之后，sgserver需要进入停止接受sgclient发来的新请求，以最小粒度为单位尽快停止正在进行的io请求，停止所有的后台定时任务。
 
-## 四、多实例UML时序图
+## 三、多实例UML时序图
 ![multi-server instance](https://github.com/hgqislub/pictures/blob/master/storage-gateway/multi%20server%20instance.png)
